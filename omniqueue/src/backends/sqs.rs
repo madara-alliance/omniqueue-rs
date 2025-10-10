@@ -204,7 +204,7 @@ pub struct SqsConsumer {
 }
 
 impl SqsConsumer {
-    fn wrap_message(&self, message: &Message) -> Delivery {
+    pub fn wrap_message(&self, message: &Message) -> Delivery {
         Delivery {
             acker: Box::new(SqsAcker {
                 ack_client: self.client.clone(),
